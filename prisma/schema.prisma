@@ -1,0 +1,51 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Test {
+  id          String     @id @default(cuid())
+  title       String
+  duration    Int        // in minutes
+  totalMarks  Int
+  questions   Question[]
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+}
+
+model Question {
+  id            String   @id @default(cuid())
+  testId        String
+  test          Test     @relation(fields: [testId], references: [id], onDelete: Cascade)
+  type          String   // "single" | "multiple" | "numerical"
+  subject       String   // "Quantitative Aptitude" | "Logical Reasoning" | "Verbal Ability" | "Computer Science"
+  question      String   // Markdown / Rich text question content
+  options       Json?    // Array of options, e.g., ["Option A", "Option B", "Option C", "Option D"]
+  correctAnswer Json     // String (for single/numerical) or Array of strings (for multiple correct)
+  marks         Int      // e.g., 4
+  negativeMarks Int      // e.g., 1
+  explanation   String?  // Explanation text
+  imageUrl      String?  // Optional image link
+  createdAt     DateTime @default(now())
+}
+
+model Attempt {
+  id          String   @id @default(cuid())
+  candidate   String
+  testId      String
+  score       Float
+  totalQuestions Int
+  correct     Int
+  incorrect   Int
+  unattempted Int
+  percentage  Float
+  timeTaken   Int      // in seconds
+  answers     Json     // Detail of answers submitted, e.g. { questionId: { status, answer, isCorrect, marksAwarded } }
+  submittedAt DateTime @default(now())
+}
