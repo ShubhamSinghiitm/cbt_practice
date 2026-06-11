@@ -15,8 +15,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "CBT Practice | Modern Exam Portal",
-  description: "CBT Practice is a production-ready mock exam taking portal inspired by standard computer-based test layouts. Perfect for exam practice and analytics.",
+  title: "CBT Practice - Online Mock Exam Practice Portal",
+  description: "Free computer-based mock tests (CBT) inspired by standard exam console layouts. Practice tests with scientific calculators, bilingual support (English/Hindi), and detailed performance analytics.",
+  keywords: ["CBT Practice", "Mock Test", "Online Exam Portal", "Bihar DElEd Mock Test", "CBT Exam Practice"],
 };
 
 export default function RootLayout({
